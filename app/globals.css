@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@property --reveal-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 62%;
+}
+@property --reveal-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 46%;
+}
+@property --reveal-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 190px;
+}
+
+html,
+body {
+  height: 100%;
+  background: #edf5ff;
+  color: #0b0d10;
+}
+
+body {
+  font-family: var(--font-albert), sans-serif;
+}
+
+/* ---------- portrait layers ---------- */
+
+.portrait-layer {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.layer-base {
+  background-image: url("/images/Base_image_desktop.png");
+}
+
+.layer-reveal {
+  background-image: url("/images/Reveal_image_desktop.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-image: radial-gradient(
+    circle var(--reveal-r) at var(--reveal-x) var(--reveal-y),
+    #000 0%,
+    #000 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--reveal-r) at var(--reveal-x) var(--reveal-y),
+    #000 0%,
+    #000 58%,
+    transparent 100%
+  );
+  transition:
+    --reveal-x 0.7s var(--ease-signature),
+    --reveal-y 0.7s var(--ease-signature),
+    --reveal-r 0.5s var(--ease-signature);
+}
+
+.layer-reveal.is-idle {
+  animation: breathe 7s var(--ease-signature) infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    --reveal-r: 175px;
+  }
+  50% {
+    --reveal-r: 215px;
+  }
+}
+
+@media (max-width: 767px) {
+  .layer-base {
+    background-image: url("/images/Base_image_mobile.png");
+  }
+  .layer-reveal {
+    background-image: url("/images/Reveal_image_mobile.png");
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .layer-base {
+    background-image: url("/images/Base_image_desktop.png");
+  }
+  .layer-reveal {
+    background-image: url("/images/Reveal_image_desktop.png");
+  }
+}
+
+/* ---------- technical grid ---------- */
+
+.technical-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(120, 150, 190, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 150, 190, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-reveal,
+  .layer-reveal.is-idle {
+    animation: none !important;
+    transition: none !important;
+  }
+}
